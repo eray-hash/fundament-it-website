@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import Scene3D, { type Motif } from "./Scene3D";
-import { End, Referenzen, Shell, to, useTitle } from "./Shell";
+import { End, FARBEN, Referenzen, Shell, to, useFarbe, useTitle } from "./Shell";
 
 type HeroKind = Motif | "produkte";
 
@@ -93,7 +93,8 @@ function Statement({ text }: { text: string }) {
 }
 
 function HeroVisual({ kind }: { kind: HeroKind }) {
-  if (kind !== "produkte") return <Scene3D motif={kind} />;
+  const farbe = useFarbe();
+  if (kind !== "produkte") return <Scene3D key={farbe} motif={kind} />;
   const colA = [SHOTS[0], SHOTS[2], SHOTS[4]];
   const colB = [SHOTS[1], SHOTS[3], SHOTS[5]];
   return (
@@ -117,6 +118,7 @@ export default function Start() {
   const raw = params.get("hero");
   const known = HEROES.some((h) => h.id === raw) || WEITERE.includes(raw as HeroKind);
   const hero: HeroKind = known ? (raw as HeroKind) : "schichten";
+  const farbe = useFarbe();
 
   return (
     <Shell>
@@ -233,8 +235,15 @@ export default function Start() {
 
       <nav className="ew-switch ew-mono" aria-label="Varianten für den ersten Bildschirm">
         {HEROES.map((h) => (
-          <a key={h.id} href={`${to()}?hero=${h.id}`} aria-current={h.id === hero}>
+          <a key={h.id} href={`${to()}?hero=${h.id}&farbe=${farbe}`} aria-current={h.id === hero}>
             {h.label}
+          </a>
+        ))}
+        <span className="ew-switch-sep" aria-hidden="true" />
+        {FARBEN.map((f) => (
+          <a key={f.id} href={`${to()}?hero=${hero}&farbe=${f.id}`} aria-current={f.id === farbe}>
+            <span className="ew-chip" style={{ background: f.hex }} />
+            {f.label}
           </a>
         ))}
       </nav>

@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useSearchParams } from "react-router-dom";
 import { REFERENZEN } from "../data/industrie";
 // Schriften liegen auf dem eigenen Server, es wird nichts von Google geladen.
 import "@fontsource-variable/geist/wght.css";
@@ -28,6 +28,30 @@ export function FMark() {
   );
 }
 
+/** Farbwelten zum Vergleich. Die erste ist der Standard. */
+export const FARBEN = [
+  { id: "schwarz", label: "Schwarz", hex: "#09090a" },
+  { id: "nachtblau", label: "Nachtblau", hex: "#0b1730" },
+  { id: "petrol", label: "Petrol", hex: "#07252b" },
+  { id: "tanne", label: "Tanne", hex: "#0d2319" },
+  { id: "aubergine", label: "Aubergine", hex: "#1a102b" },
+  { id: "graphit", label: "Graphit", hex: "#1c1b1a" },
+];
+
+/** Liest ?farbe=... und merkt sich die Wahl für die übrigen Seiten (nur in diesem Browser-Tab). */
+export function useFarbe(): string {
+  const [params] = useSearchParams();
+  const raw = params.get("farbe");
+  let farbe = FARBEN.some((f) => f.id === raw) ? (raw as string) : "";
+  try {
+    if (farbe) sessionStorage.setItem("ew-farbe", farbe);
+    else farbe = sessionStorage.getItem("ew-farbe") ?? "";
+  } catch {
+    // privater Modus: dann gilt die Wahl nur für diese Seite
+  }
+  return FARBEN.some((f) => f.id === farbe) ? farbe : "schwarz";
+}
+
 const NAV = [
   { href: to("/leistungen"), label: "Leistungen" },
   { href: to("/industrie"), label: "Industrie" },
@@ -36,8 +60,8 @@ const NAV = [
 
 export function Shell({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
+  const farbe = useFarbe();
   const [open, setOpen] = useState(false);
-
   const [away, setAway] = useState(false);
 
   // Kopfzeile weicht beim Herunterscrollen aus und kommt beim Hochscrollen zurück,
@@ -65,7 +89,7 @@ export function Shell({ children }: { children: ReactNode }) {
   }, [open]);
 
   return (
-    <div className="ew">
+    <div className="ew" data-farbe={farbe}>
       <a href="#inhalt" className="ew-skip">
         Zum Inhalt springen
       </a>

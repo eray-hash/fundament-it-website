@@ -499,9 +499,12 @@ export default function Scene3D({ motif }: { motif: Motif }) {
         renderer.toneMappingExposure = 1.1;
         host.appendChild(renderer.domElement);
 
-        const BG = 0x09090a;
+        // Farben kommen aus der gewählten Farbwelt (CSS-Tokens am .ew-Element)
+        const css = getComputedStyle(host);
+        const BG = new THREE.Color(css.getPropertyValue("--ew-black").trim() || "#09090a");
+        const METAL = new THREE.Color(css.getPropertyValue("--ew-metal").trim() || "#2c2d31");
         const scene = new THREE.Scene();
-        scene.background = new THREE.Color(BG);
+        scene.background = BG;
         const fog = new THREE.Fog(BG, 9, 20);
         scene.fog = fog;
 
@@ -510,7 +513,7 @@ export default function Scene3D({ motif }: { motif: Motif }) {
         scene.environment = env;
         scene.environmentIntensity = 0.75;
 
-        const mat = new THREE.MeshStandardMaterial({ color: 0x2c2d31, metalness: 0.72, roughness: 0.34 });
+        const mat = new THREE.MeshStandardMaterial({ color: METAL, metalness: 0.72, roughness: 0.34 });
         const trash: { dispose(): void }[] = [mat, env, pmrem];
         const group = new THREE.Group();
         scene.add(group);

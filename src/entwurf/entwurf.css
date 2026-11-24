@@ -12,12 +12,60 @@
   --ew-line-dark: rgba(255, 255, 255, 0.14);
   --ew-line-light: rgba(13, 13, 14, 0.16);
   --ew-signal: #4ade80;
+  --ew-metal: #2c2d31; /* Farbe der 3D-Körper im ersten Bildschirm */
   background: var(--ew-black);
   color: var(--ew-white);
   font-family: "Geist Variable", "Geist", "Helvetica Neue", Arial, sans-serif;
   font-weight: 400;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Farbwelten zum Vergleich (nur im Entwurf): ?farbe=<name> */
+.ew[data-farbe="nachtblau"] {
+  --ew-black: #0b1730;
+  --ew-coal: #12203d;
+  --ew-paper: #eef1f5;
+  --ew-ink: #0b1730;
+  --ew-dim-on-dark: #9ba8bb;
+  --ew-dim-on-light: #4d5868;
+  --ew-metal: #2c4064;
+}
+.ew[data-farbe="petrol"] {
+  --ew-black: #07252b;
+  --ew-coal: #0c3038;
+  --ew-paper: #edf2f2;
+  --ew-ink: #07252b;
+  --ew-dim-on-dark: #94adb0;
+  --ew-dim-on-light: #48595c;
+  --ew-metal: #23525c;
+}
+.ew[data-farbe="tanne"] {
+  --ew-black: #0d2319;
+  --ew-coal: #132e22;
+  --ew-paper: #eef2ed;
+  --ew-ink: #0d2319;
+  --ew-dim-on-dark: #9aaca2;
+  --ew-dim-on-light: #4b5a52;
+  --ew-metal: #2c4d3d;
+}
+.ew[data-farbe="aubergine"] {
+  --ew-black: #1a102b;
+  --ew-coal: #241739;
+  --ew-paper: #f2f0f5;
+  --ew-ink: #1a102b;
+  --ew-dim-on-dark: #aaa3b8;
+  --ew-dim-on-light: #585166;
+  --ew-metal: #3d2f57;
+}
+.ew[data-farbe="graphit"] {
+  --ew-black: #1c1b1a;
+  --ew-coal: #262524;
+  --ew-paper: #f1efea;
+  --ew-ink: #1c1b1a;
+  --ew-dim-on-dark: #b0aca5;
+  --ew-dim-on-light: #5a5751;
+  --ew-metal: #3d3b38;
 }
 
 .ew *,
@@ -185,9 +233,9 @@
   inset: 0;
   pointer-events: none;
   background:
-    linear-gradient(90deg, rgba(9, 9, 10, 0.92) 0%, rgba(9, 9, 10, 0.55) 44%, transparent 72%),
-    linear-gradient(180deg, rgba(9, 9, 10, 0.8) 0%, transparent 20%),
-    linear-gradient(0deg, rgba(9, 9, 10, 0.7) 0%, transparent 22%);
+    linear-gradient(90deg, color-mix(in srgb, var(--ew-black) 92%, transparent) 0%, color-mix(in srgb, var(--ew-black) 55%, transparent) 44%, transparent 72%),
+    linear-gradient(180deg, color-mix(in srgb, var(--ew-black) 80%, transparent) 0%, transparent 20%),
+    linear-gradient(0deg, color-mix(in srgb, var(--ew-black) 70%, transparent) 0%, transparent 22%);
 }
 .ew-hero-body {
   position: absolute;
@@ -262,7 +310,7 @@
     display: none;
   }
   .ew-hero-shade {
-    background: linear-gradient(0deg, rgba(9, 9, 10, 0.96) 0%, rgba(9, 9, 10, 0.55) 46%, transparent 72%);
+    background: linear-gradient(0deg, color-mix(in srgb, var(--ew-black) 96%, transparent) 0%, color-mix(in srgb, var(--ew-black) 55%, transparent) 46%, transparent 72%);
   }
 }
 
@@ -596,6 +644,21 @@
   background: rgba(22, 22, 24, 0.9);
   border: 1px solid rgba(255, 255, 255, 0.2);
   backdrop-filter: blur(10px);
+}
+.ew-switch-sep {
+  flex: none;
+  width: 1px;
+  height: 20px;
+  margin: 0 6px;
+  background: rgba(255, 255, 255, 0.22);
+}
+.ew-chip {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin-right: 8px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.45);
 }
 .ew-switch a {
   display: flex;
