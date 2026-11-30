@@ -46,7 +46,7 @@ function Hero() {
         <div className="mt-12 grid max-w-2xl grid-cols-3 gap-px overflow-hidden rounded-sm border border-[var(--hairline)] bg-[var(--hairline)]">
           {[
             { n: "10+", l: "Jahre Erfahrung" },
-            { n: "25+", l: "installierte Systeme" },
+            { n: "123", l: "entwickelte Systeme" },
             { n: String(REFERENZEN.length), l: "Referenzen" },
           ].map((s) => (
             <div key={s.l} className="bg-[var(--blueprint)] p-4 sm:p-5">

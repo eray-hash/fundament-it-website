@@ -172,8 +172,8 @@ export function Referenzen({ intro }: { intro?: string }) {
             <div className="ew-fact-l">Jahre Erfahrung in der Industrieautomation</div>
           </div>
           <div>
-            <div className="ew-fact-n">25+</div>
-            <div className="ew-fact-l">installierte Systeme</div>
+            <div className="ew-fact-n">123</div>
+            <div className="ew-fact-l">entwickelte Systeme</div>
           </div>
           <div>
             <div className="ew-fact-n">{REFERENZEN.length}</div>
