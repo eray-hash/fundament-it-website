@@ -100,6 +100,9 @@ function Hero() {
               Module ansehen
             </a>
           </div>
+          <p className="font-mono mt-8 text-[12px] uppercase tracking-[0.12em] text-[var(--ink-dim)]">
+            <span className="text-[var(--turquoise-text)]">123+</span> entwickelte Systeme für Büro und Produktion
+          </p>
         </div>
 
         <div className="rise relative hidden items-center justify-center md:flex" style={{ animationDelay: "180ms" }}>
