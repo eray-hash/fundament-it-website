@@ -248,7 +248,8 @@
 .ew-h1 {
   margin: 20px 0 0;
   max-width: 13ch;
-  font-size: clamp(44px, 7.2vw, 116px);
+  /* auch an der Höhe bemessen, damit Überschrift, Knopf und Kennzahlen auf flachen Bildschirmen Platz haben */
+  font-size: clamp(44px, min(7.2vw, 11.5vh), 116px);
   font-weight: 300;
   line-height: 0.98;
   letter-spacing: -0.045em;
@@ -259,6 +260,35 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 18px 40px;
+}
+/* Kennzahlen im ersten Bildschirm: Zahl oben, Beschriftung darunter */
+.ew-hero-facts {
+  margin: clamp(24px, 4vh, 44px) 0 0;
+  max-width: 760px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 clamp(16px, 2.4vw, 40px);
+  padding-top: 18px;
+  border-top: 1px solid var(--ew-line-dark);
+}
+.ew-hero-facts > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+.ew-hero-facts dd {
+  margin: 0;
+  font-size: clamp(28px, 2.9vw, 44px);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.ew-hero-facts dt {
+  margin-top: 8px;
+  max-width: 22ch;
+  font-size: 13.5px;
+  line-height: 1.35;
+  color: var(--ew-dim-on-dark);
 }
 .ew-lede {
   margin: 0;
@@ -310,7 +340,28 @@
     display: none;
   }
   .ew-hero-shade {
-    background: linear-gradient(0deg, color-mix(in srgb, var(--ew-black) 96%, transparent) 0%, color-mix(in srgb, var(--ew-black) 55%, transparent) 46%, transparent 72%);
+    background: linear-gradient(0deg, color-mix(in srgb, var(--ew-black) 96%, transparent) 0%, color-mix(in srgb, var(--ew-black) 82%, transparent) 58%, transparent 80%);
+  }
+  /* Kennzahlen untereinander: Zahl links, Beschriftung rechts */
+  .ew-hero-facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    padding-top: 14px;
+  }
+  .ew-hero-facts > div {
+    flex-direction: row-reverse;
+    align-items: baseline;
+    gap: 14px;
+  }
+  .ew-hero-facts dd {
+    flex: 0 0 68px;
+    font-size: 26px;
+  }
+  .ew-hero-facts dt {
+    flex: 1;
+    margin-top: 0;
+    max-width: none;
+    font-size: 13px;
   }
 }
 

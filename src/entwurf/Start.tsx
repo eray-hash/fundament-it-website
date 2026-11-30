@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import Scene3D, { type Motif } from "./Scene3D";
-import { End, FARBEN, Referenzen, Shell, to, useFarbe, useTitle } from "./Shell";
+import { End, FAKTEN, FARBEN, Referenzen, Shell, to, useFarbe, useTitle } from "./Shell";
 
 type HeroKind = Motif | "produkte";
 
@@ -140,6 +140,14 @@ export default function Start() {
                 Projekt besprechen
               </a>
             </div>
+            <dl className="ew-hero-facts">
+              {FAKTEN.map((f) => (
+                <div key={f.l}>
+                  <dt>{f.l}</dt>
+                  <dd>{f.n}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </div>
         <span className="ew-mono ew-scroll">Scrollen</span>
@@ -203,7 +211,7 @@ export default function Start() {
         </div>
       </section>
 
-      <Referenzen />
+      <Referenzen zahlen={false} />
 
       <section id="ueber">
         <div className="ew-wrap ew-section ew-split">

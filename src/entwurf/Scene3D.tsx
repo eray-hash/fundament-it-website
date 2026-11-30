@@ -90,7 +90,7 @@ function build(
         group.rotation.y = 0.55 + mx * 0.2 + t * 0.035;
         group.rotation.x = 0.12 + my * 0.06;
       },
-      place: (narrow) => (narrow ? { z: 25, pos: [0, 2.9, 0] } : { z: 14, pos: [3.1, 0.3, 0] }),
+      place: (narrow) => (narrow ? { z: 27, pos: [0, 4.4, 0] } : { z: 14, pos: [3.1, 0.3, 0] }),
     };
   }
 
@@ -164,7 +164,7 @@ function build(
         inst.instanceMatrix.needsUpdate = true;
         if (inst.instanceColor) inst.instanceColor.needsUpdate = true;
       },
-      place: (narrow) => (narrow ? { z: 19, pos: [0, 1.4, 0] } : { z: 12, pos: [2.9, -1.0, 0] }),
+      place: (narrow) => (narrow ? { z: 21, pos: [0, 2.9, 0] } : { z: 12, pos: [2.9, -1.0, 0] }),
     };
   }
 
@@ -428,7 +428,7 @@ function build(
         group.rotation.y = 0.85 + mx * 0.1;
         group.rotation.x = 0.3 + my * 0.05;
       },
-      place: (narrow) => (narrow ? { z: 17, pos: [0, 1.8, 0] } : { z: 12, pos: [2.4, -0.3, 0] }),
+      place: (narrow) => (narrow ? { z: 19, pos: [0, 3.2, 0] } : { z: 12, pos: [2.4, -0.3, 0] }),
     };
   }
 

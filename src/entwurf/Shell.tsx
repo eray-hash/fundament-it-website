@@ -156,8 +156,15 @@ export function PageHead({ label, title, children }: { label: string; title: str
   );
 }
 
-/** Kennzahlen und Logos der Referenzbetriebe (Startseite und Industrie). */
-export function Referenzen({ intro }: { intro?: string }) {
+/** Die drei freigegebenen Kennzahlen. Die erste gilt für das gesamte Angebot. */
+export const FAKTEN = [
+  { n: "123+", l: "entwickelte Systeme für Büro und Produktion" },
+  { n: "10+", l: "Jahre Erfahrung in der Industrieautomation" },
+  { n: String(REFERENZEN.length), l: "Referenzbetriebe" },
+];
+
+/** Logos der Referenzbetriebe, auf Wunsch mit den Kennzahlen darüber (Startseite und Industrie). */
+export function Referenzen({ intro, zahlen = true }: { intro?: string; zahlen?: boolean }) {
   return (
     <section id="referenzen" className="ew-light">
       <div className="ew-wrap ew-section">
@@ -166,20 +173,16 @@ export function Referenzen({ intro }: { intro?: string }) {
         </p>
         <h2 className="ew-h2">In Betrieb.</h2>
         {intro && <p className="ew-intro ew-intro-light">{intro}</p>}
-        <div className="ew-facts">
-          <div>
-            <div className="ew-fact-n">123+</div>
-            <div className="ew-fact-l">entwickelte Systeme für Büro und Produktion</div>
+        {zahlen && (
+          <div className="ew-facts">
+            {FAKTEN.map((f) => (
+              <div key={f.l}>
+                <div className="ew-fact-n">{f.n}</div>
+                <div className="ew-fact-l">{f.l}</div>
+              </div>
+            ))}
           </div>
-          <div>
-            <div className="ew-fact-n">10+</div>
-            <div className="ew-fact-l">Jahre Erfahrung in der Industrieautomation</div>
-          </div>
-          <div>
-            <div className="ew-fact-n">{REFERENZEN.length}</div>
-            <div className="ew-fact-l">Referenzbetriebe</div>
-          </div>
-        </div>
+        )}
         <div className="ew-logos">
           {REFERENZEN.map((r) => (
             <div key={r.name} className="ew-logo">
