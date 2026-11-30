@@ -1,55 +1,117 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import Scene3D, { type Motif } from "./Scene3D";
-import { End, FAKTEN, FARBEN, Referenzen, Shell, to, useFarbe, useTitle } from "./Shell";
+import { End, FAKTEN, Referenzen, Shell, to, useFarbe, useTitle } from "./Shell";
 
 type HeroKind = Motif | "produkte";
 
-// Engere Auswahl für den ersten Bildschirm. Die übrigen Motive bleiben bis zur
-// endgültigen Entscheidung über ?hero=<name> erreichbar.
-const HEROES: { id: HeroKind; label: string }[] = [
-  { id: "schichten", label: "Schichten" },
-  { id: "pfaehle", label: "Pfähle" },
-  { id: "fliessband", label: "Fließband" },
+// Gewählt ist das Fließband. Die übrigen Motive bleiben über ?hero=<name> erreichbar.
+const MOTIVE: HeroKind[] = [
+  "fliessband",
+  "schichten",
+  "pfaehle",
+  "lamellen",
+  "module",
+  "linien",
+  "ringe",
+  "halle",
+  "leiterbahnen",
+  "produkte",
 ];
-const WEITERE: HeroKind[] = ["lamellen", "module", "linien", "ringe", "halle", "leiterbahnen", "produkte"];
 
+// Die Erklärungen folgen den Beschreibungen, die unser Industriepartner selbst zu diesen Systemen gibt.
 const SHOTS = [
-  { src: "/projekte/scada-extruder.webp", cap: "Leitstand · Extruder-Linie" },
-  { src: "/projekte/scada-3d.webp", cap: "3D-Ansicht · Pelletpresse" },
-  { src: "/projekte/bericht.webp", cap: "Produktionsbericht" },
-  { src: "/projekte/scada-presse.webp", cap: "Leitstand · Presse und Silos" },
-  { src: "/projekte/scada-web.webp", cap: "Web-Leitstand" },
-  { src: "/projekte/scada-verpackung.webp", cap: "Leitstand · Verpackung" },
+  {
+    src: "/projekte/scada-extruder.webp",
+    cap: "Leitstand · Extruder-Linie",
+    text: "Die Linie in Echtzeit: Zustände, Messwerte und Störungen auf einem Bild.",
+  },
+  {
+    src: "/projekte/scada-3d.webp",
+    cap: "3D-Ansicht · Pelletpresse",
+    text: "Die Anlage als 3D-Modell. So versteht sie auch, wer keinen Schaltplan liest.",
+  },
+  {
+    src: "/projekte/bericht.webp",
+    cap: "Produktionsbericht",
+    text: "Produktionsdaten ausgewertet, als Bericht mit Kennzahlen statt als Excel-Liste.",
+  },
+  {
+    src: "/projekte/scada-presse.webp",
+    cap: "Leitstand · Presse und Silos",
+    text: "Presse, Förderwege und Silos live überwacht und vom Leitstand aus gesteuert.",
+  },
+  {
+    src: "/projekte/scada-web.webp",
+    cap: "Web-Leitstand",
+    text: "Dieselbe Übersicht im Browser und auf dem Handy, von überall erreichbar.",
+  },
+  {
+    src: "/projekte/scada-verpackung.webp",
+    cap: "Leitstand · Verpackung",
+    text: "Silos, Förderwege und Absacklinien, jede Linie mit eigenem Start und Stopp.",
+  },
 ];
 
 const STATEMENT =
   "Wir automatisieren, was im Betrieb jeden Tag Zeit kostet. Im Büro sind das Telefon, E-Mail, Kundenverwaltung und Buchhaltung. In der Halle sind es Leitsysteme, Steuerung und Daten.";
 
-const BEREICHE = [
+// Systeme aus eigener Entwicklung. "live" heißt: läuft bei einem Betrieb im Alltag.
+// Kundennamen werden bewusst nicht genannt, nur die Branche.
+const GEBAUT: { title: string; text: string; status: string; live: boolean }[] = [
   {
-    n: "01",
-    title: "Büro-Automatisierung",
-    text: "Wiederkehrende Verwaltungsarbeit läuft von selbst.",
-    items: ["KI-Gesprächsassistent", "Voice Agent", "E-Mail-Automatisierung", "Buchhaltung"],
+    title: "CRM und Unternehmenssoftware",
+    text: "Kundenakten, Aufgaben, Postfächer, Angebote und Rechnungen in einem System, mit Rechten je Abteilung.",
+    status: "Im Einsatz · Unternehmensgruppe",
+    live: true,
   },
   {
-    n: "02",
-    title: "Kunden & Überblick",
-    text: "Alle Kunden, Projekte und Aufgaben an einem Ort.",
-    items: ["CRM & Vertrieb", "Unternehmens-Cockpit", "Lead-Generierung", "Website & Auftritt"],
+    title: "Lead-CRM mit Telefonie",
+    text: "Neue Anfragen kommen automatisch an, werden im Team verteilt und direkt aus dem System angerufen. Wiedervorlagen und Kennzahlen gehören dazu.",
+    status: "Im Einsatz · Versicherungsvertrieb",
+    live: true,
   },
   {
-    n: "03",
-    title: "Leitsysteme",
-    text: "Die Anlage live im Blick, am Leitstand und unterwegs.",
-    items: ["SCADA", "Web- und Mobil-Leitstand", "3D-Ansicht", "Berichte"],
+    title: "KI-Assistent im CRM",
+    text: "Fragen stellen und Aufgaben anlegen per Chat, Telegram oder Sprachnachricht. Jeden Morgen kommt ein Tagesbriefing.",
+    status: "Im Einsatz",
+    live: true,
   },
   {
-    n: "04",
-    title: "Steuerung & Daten",
-    text: "Von der Schaltanlage bis zur Anbindung an euer ERP.",
-    items: ["SPS-Programmierung", "Schaltschrankbau", "Inbetriebnahme", "ERP-Anbindung"],
+    title: "Gesprächsprotokoll per KI",
+    text: "Schreibt Telefonate mit und fasst sie zusammen: Themen, Vereinbarungen und offene Punkte.",
+    status: "Im CRM eingebaut",
+    live: true,
+  },
+  {
+    title: "Kontoauszug-Auswertung",
+    text: "Kontoauszug als PDF oder Foto hochladen. Die KI ordnet die Buchungen und liefert eine fertige Excel-Auswertung.",
+    status: "Im Testbetrieb",
+    live: false,
+  },
+  {
+    title: "Immobilien-Radar",
+    text: "Durchsucht dreimal täglich ein Anzeigenportal, vergleicht Preise je Region und bewertet jedes Angebot.",
+    status: "Im Einsatz · über 5.000 Angebote erfasst",
+    live: true,
+  },
+  {
+    title: "Projekt-Dashboard",
+    text: "Projekte und Aufgaben aller Bereiche auf einem Brett, als App auf dem Handy installierbar.",
+    status: "Im Einsatz",
+    live: true,
+  },
+  {
+    title: "Live-Verkaufsassistent",
+    text: "Hört im Verkaufsgespräch mit, erkennt Einwände und schlägt passende Antworten vor.",
+    status: "Prototyp",
+    live: false,
+  },
+  {
+    title: "Websites",
+    text: "Firmenauftritte mit Rechtstexten, lokal eingebundenen Schriften und Einrichtung für Suchmaschinen.",
+    status: "Im Einsatz",
+    live: true,
   },
 ];
 
@@ -92,6 +154,101 @@ function Statement({ text }: { text: string }) {
   );
 }
 
+/** Bildband, das sich von Hand verschieben lässt: Wischen, Trackpad, Ziehen mit der Maus oder die Pfeile. */
+function Reel() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [ends, setEnds] = useState({ start: true, end: false });
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const update = () => {
+      const max = el.scrollWidth - el.clientWidth;
+      setEnds({ start: el.scrollLeft < 8, end: el.scrollLeft > max - 8 });
+    };
+    update();
+    el.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    // Die Breite steht erst fest, wenn die Bilder geladen sind ("load" steigt nicht auf, daher in der Capture-Phase).
+    el.addEventListener("load", update, true);
+
+    // Ziehen mit der Maus. Auf Touch-Geräten wischt der Browser von selbst.
+    let down = false;
+    let moved = false;
+    let x0 = 0;
+    let left0 = 0;
+    const onDown = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      down = true;
+      moved = false;
+      x0 = e.clientX;
+      left0 = el.scrollLeft;
+    };
+    const onMove = (e: PointerEvent) => {
+      if (!down) return;
+      const dx = e.clientX - x0;
+      if (!moved && Math.abs(dx) < 4) return;
+      moved = true;
+      el.dataset.drag = "";
+      el.scrollLeft = left0 - dx;
+    };
+    const onUp = () => {
+      down = false;
+      delete el.dataset.drag;
+    };
+    el.addEventListener("pointerdown", onDown);
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", onUp);
+    return () => {
+      el.removeEventListener("scroll", update);
+      el.removeEventListener("load", update, true);
+      window.removeEventListener("resize", update);
+      el.removeEventListener("pointerdown", onDown);
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onUp);
+    };
+  }, []);
+
+  // Die Pfeile springen zum Anfang des nächsten oder vorherigen Bildes.
+  const step = (dir: 1 | -1) => {
+    const el = ref.current;
+    if (!el) return;
+    const pad = parseFloat(getComputedStyle(el).paddingLeft) || 0;
+    const starts = Array.from(el.querySelectorAll("figure"), (f) => f.offsetLeft - el.offsetLeft - pad);
+    const here = el.scrollLeft;
+    const target = dir === 1 ? starts.find((x) => x > here + 4) : starts.reverse().find((x) => x < here - 4);
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollTo({ left: target ?? (dir === 1 ? el.scrollWidth : 0), behavior: still ? "auto" : "smooth" });
+  };
+
+  return (
+    <div id="projekte" className="ew-reel">
+      <div className="ew-wrap ew-reel-head">
+        <p className="ew-mono ew-label-light">Aus laufenden Anlagen</p>
+        <div className="ew-reel-nav">
+          <button type="button" aria-label="Vorherige Bilder" disabled={ends.start} onClick={() => step(-1)}>
+            ←
+          </button>
+          <button type="button" aria-label="Weitere Bilder" disabled={ends.end} onClick={() => step(1)}>
+            →
+          </button>
+        </div>
+      </div>
+      <div ref={ref} className="ew-reel-track" tabIndex={0} role="group" aria-label="Bilder aus laufenden Anlagen">
+        {SHOTS.map((s) => (
+          <figure key={s.src}>
+            <img src={s.src} alt={s.cap} loading="lazy" draggable={false} />
+            <figcaption>
+              <span className="ew-mono">{s.cap}</span>
+              <p>{s.text}</p>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function HeroVisual({ kind }: { kind: HeroKind }) {
   const farbe = useFarbe();
   if (kind !== "produkte") return <Scene3D key={farbe} motif={kind} />;
@@ -116,9 +273,7 @@ export default function Start() {
   useTitle("Entwurf");
   const [params] = useSearchParams();
   const raw = params.get("hero");
-  const known = HEROES.some((h) => h.id === raw) || WEITERE.includes(raw as HeroKind);
-  const hero: HeroKind = known ? (raw as HeroKind) : "schichten";
-  const farbe = useFarbe();
+  const hero: HeroKind = MOTIVE.includes(raw as HeroKind) ? (raw as HeroKind) : "fliessband";
 
   return (
     <Shell>
@@ -164,51 +319,63 @@ export default function Start() {
             <span className="ew-mono ew-label-light">Gründer &amp; Geschäftsführer</span>
           </div>
         </div>
-
-        <div id="projekte" className="ew-reel">
-          <div className="ew-reel-track">
-            {[...SHOTS, ...SHOTS].map((s, i) => (
-              <figure key={i} aria-hidden={i >= SHOTS.length}>
-                <img src={s.src} alt={i < SHOTS.length ? s.cap : ""} loading="lazy" />
-                <figcaption className="ew-mono">{s.cap}</figcaption>
-              </figure>
-            ))}
-          </div>
-        </div>
       </section>
 
       <section id="leistungen">
         <div className="ew-wrap ew-section">
           <p className="ew-mono ew-label-dark" style={{ margin: 0 }}>
-            Leistungen
+            Eigene Entwicklung
           </p>
-          <h2 className="ew-h2">Vier Bereiche.</h2>
-          <div className="ew-cols">
-            {BEREICHE.map((l) => (
-              <article key={l.n} className="ew-col">
-                <span className="ew-mono ew-label-dark">{l.n}</span>
-                <h3>{l.title}</h3>
-                <p>{l.text}</p>
-                <ul>
-                  {l.items.map((it) => (
-                    <li key={it}>{it}</li>
-                  ))}
-                </ul>
-              </article>
-            ))}
+          <h2 className="ew-h2">Systeme, die wir selbst gebaut haben.</h2>
+          <p className="ew-intro">
+            Keine zugekaufte Standardsoftware. Diese Systeme haben wir für Betriebe entwickelt, und die meisten
+            laufen dort jeden Tag.
+          </p>
+          <div className="ew-index ew-index-dark">
+            <ol>
+              {GEBAUT.map((g, i) => (
+                <li key={g.title}>
+                  <span className="ew-mono ew-label-dark">{String(i + 1).padStart(2, "0")}</span>
+                  <div>
+                    <h3>{g.title}</h3>
+                    <span className="ew-mono ew-built-status" data-live={g.live ? "" : undefined}>
+                      <span className="ew-dot" />
+                      {g.status}
+                    </span>
+                  </div>
+                  <p>{g.text}</p>
+                </li>
+              ))}
+            </ol>
           </div>
           <div className="ew-more">
             <Link to={to("/leistungen")} className="ew-arrow">
               Alle 13 Module
-            </Link>
-            <Link to={to("/industrie")} className="ew-arrow">
-              Industrie im Detail
             </Link>
             <Link to={to("/check")} className="ew-arrow">
               Automatisierungs-Check
             </Link>
           </div>
         </div>
+      </section>
+
+      <section id="produktion" className="ew-light">
+        <div className="ew-wrap ew-section ew-section-tight">
+          <p className="ew-mono ew-label-light" style={{ margin: 0 }}>
+            Produktion &amp; Anlagen
+          </p>
+          <h2 className="ew-h2">Bis an die Anlage.</h2>
+          <p className="ew-intro ew-intro-light">
+            Für produzierende Betriebe arbeiten wir mit einem Partner für Industrieautomation zusammen:
+            Leitsysteme, Steuerung, Schaltschrankbau und die Anbindung an euer ERP.
+          </p>
+          <div className="ew-more">
+            <Link to={to("/industrie")} className="ew-arrow">
+              Industrie im Detail
+            </Link>
+          </div>
+        </div>
+        <Reel />
       </section>
 
       <Referenzen zahlen={false} />
@@ -240,21 +407,6 @@ export default function Start() {
       </section>
 
       <End />
-
-      <nav className="ew-switch ew-mono" aria-label="Varianten für den ersten Bildschirm">
-        {HEROES.map((h) => (
-          <a key={h.id} href={`${to()}?hero=${h.id}&farbe=${farbe}`} aria-current={h.id === hero}>
-            {h.label}
-          </a>
-        ))}
-        <span className="ew-switch-sep" aria-hidden="true" />
-        {FARBEN.map((f) => (
-          <a key={f.id} href={`${to()}?hero=${hero}&farbe=${f.id}`} aria-current={f.id === farbe}>
-            <span className="ew-chip" style={{ background: f.hex }} />
-            {f.label}
-          </a>
-        ))}
-      </nav>
     </Shell>
   );
 }

@@ -28,7 +28,8 @@ export function FMark() {
   );
 }
 
-/** Farbwelten zum Vergleich. Die erste ist der Standard. */
+/** Farbwelten. Gewählt ist Graphit, die übrigen bleiben über ?farbe=<name> erreichbar. */
+const STANDARD_FARBE = "graphit";
 export const FARBEN = [
   { id: "schwarz", label: "Schwarz", hex: "#09090a" },
   { id: "nachtblau", label: "Nachtblau", hex: "#0b1730" },
@@ -49,10 +50,11 @@ export function useFarbe(): string {
   } catch {
     // privater Modus: dann gilt die Wahl nur für diese Seite
   }
-  return FARBEN.some((f) => f.id === farbe) ? farbe : "schwarz";
+  return FARBEN.some((f) => f.id === farbe) ? farbe : STANDARD_FARBE;
 }
 
 const NAV = [
+  { href: to(), label: "Start" },
   { href: to("/leistungen"), label: "Leistungen" },
   { href: to("/industrie"), label: "Industrie" },
   { href: to("/check"), label: "Check" },
@@ -121,9 +123,6 @@ export function Shell({ children }: { children: ReactNode }) {
 
       <div id="ew-menu" className="ew-menu" hidden={!open}>
         <nav className="ew-wrap" aria-label="Menü">
-          <Link to={to()} onClick={() => setOpen(false)}>
-            Start
-          </Link>
           {NAV.map((n) => (
             <Link key={n.href} to={n.href} onClick={() => setOpen(false)}>
               {n.label}

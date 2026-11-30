@@ -459,40 +459,85 @@
 }
 
 /* Laufband mit Projektbildern */
+/* Bildband: von Hand nach links und rechts verschiebbar (Wischen, Trackpad, Ziehen mit der Maus, Pfeile) */
 .ew-reel {
-  overflow: hidden;
   padding-bottom: clamp(88px, 11vw, 160px);
+}
+.ew-reel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.ew-reel-head p {
+  margin: 0;
+}
+.ew-reel-nav {
+  display: flex;
+  gap: 8px;
+}
+.ew-reel-nav button {
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--ew-line-light);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ew-ink);
+  font: inherit;
+  font-size: 18px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, opacity 0.2s;
+}
+.ew-reel-nav button:hover:not(:disabled) {
+  background: var(--ew-ink);
+  color: var(--ew-white);
+}
+.ew-reel-nav button:disabled {
+  opacity: 0.3;
+  cursor: default;
 }
 .ew-reel-track {
   display: flex;
   gap: 20px;
-  width: max-content;
-  animation: ew-reel 70s linear infinite;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding-inline: max(clamp(20px, 4vw, 56px), calc((100vw - 1360px) / 2 + clamp(20px, 4vw, 56px)));
+  scrollbar-width: none;
+  cursor: grab;
 }
-.ew-reel:hover .ew-reel-track {
-  animation-play-state: paused;
+.ew-reel-track::-webkit-scrollbar {
+  display: none;
+}
+.ew-reel-track[data-drag] {
+  cursor: grabbing;
+  user-select: none;
 }
 .ew-reel figure {
   margin: 0;
   flex: none;
+  width: min-content;
 }
 .ew-reel img {
   display: block;
   height: clamp(200px, 28vw, 400px);
   width: auto;
+  max-width: none;
   border-radius: 14px;
+  -webkit-user-drag: none;
 }
 .ew-reel figcaption {
-  margin-top: 12px;
+  margin-top: 14px;
+}
+.ew-reel figcaption span {
+  display: block;
   color: var(--ew-dim-on-light);
 }
-@keyframes ew-reel {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
+.ew-reel figcaption p {
+  margin: 6px 0 0;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ew-ink);
 }
 
 /* ---------- Leistungen (dunkel, vier Spalten mit Haarlinien) ---------- */
@@ -609,21 +654,15 @@
   align-items: center;
   justify-content: center;
   aspect-ratio: 3 / 2;
-  padding: 18%;
+  padding: 13%;
   background: var(--ew-paper);
 }
 .ew-logo img {
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
-  filter: grayscale(1) contrast(1.05);
+  /* Logos in ihren eigenen Farben; "multiply" lässt weiße Bildhintergründe im Papierton aufgehen */
   mix-blend-mode: multiply;
-  opacity: 0.8;
-  transition: opacity 0.2s, filter 0.2s;
-}
-.ew-logo:hover img {
-  filter: none;
-  opacity: 1;
 }
 @media (max-width: 900px) {
   .ew-logos {
@@ -759,12 +798,8 @@
     transition: none;
   }
   .ew-in,
-  .ew-wall-col,
-  .ew-reel-track {
+  .ew-wall-col {
     animation: none;
-  }
-  .ew-reel {
-    overflow-x: auto;
   }
   .ew-statement span {
     opacity: 1 !important;
@@ -930,6 +965,33 @@
   font-size: 16px;
   color: var(--ew-dim-on-light);
 }
+/* Dunkle Fassung der Liste (Startseite: Systeme aus eigener Entwicklung) */
+.ew-index-dark {
+  margin-top: clamp(40px, 5vw, 72px);
+}
+.ew-index-dark ol,
+.ew-index-dark li {
+  border-color: var(--ew-line-dark);
+}
+.ew-index-dark p {
+  color: var(--ew-dim-on-dark);
+}
+.ew-built-status {
+  margin-top: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--ew-dim-on-dark);
+}
+/* Grüner Punkt nur, wenn das System im Alltag läuft */
+.ew-built-status:not([data-live]) .ew-dot {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--ew-dim-on-dark);
+}
+.ew-section-tight {
+  padding-bottom: clamp(40px, 5vw, 72px);
+}
+
 @media (max-width: 760px) {
   .ew-index li {
     grid-template-columns: 40px minmax(0, 1fr);
