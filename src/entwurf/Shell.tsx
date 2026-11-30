@@ -168,12 +168,12 @@ export function Referenzen({ intro }: { intro?: string }) {
         {intro && <p className="ew-intro ew-intro-light">{intro}</p>}
         <div className="ew-facts">
           <div>
-            <div className="ew-fact-n">10+</div>
-            <div className="ew-fact-l">Jahre Erfahrung in der Industrieautomation</div>
+            <div className="ew-fact-n">123+</div>
+            <div className="ew-fact-l">entwickelte Systeme für Büro und Produktion</div>
           </div>
           <div>
-            <div className="ew-fact-n">123</div>
-            <div className="ew-fact-l">entwickelte Systeme</div>
+            <div className="ew-fact-n">10+</div>
+            <div className="ew-fact-l">Jahre Erfahrung in der Industrieautomation</div>
           </div>
           <div>
             <div className="ew-fact-n">{REFERENZEN.length}</div>
