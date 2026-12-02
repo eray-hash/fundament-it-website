@@ -1,10 +1,10 @@
 import { LEISTUNGEN, SHOWCASES } from "../data/industrie";
 import { End, PageHead, Referenzen, Shell, useTitle } from "./Shell";
 
-// Für die ersten vier Leistungen gibt es große Aufnahmen aus laufenden Anlagen,
-// die übrigen vier (Hardware und Vor-Ort-Arbeit) stehen als Textspalten.
+// Für die ersten vier Leistungen gibt es große Aufnahmen aus laufenden Anlagen.
+// Die Bilder der übrigen vier sind nur 352 × 180 Pixel groß und stehen deshalb klein über schmalen Spalten.
 const MIT_BILD = LEISTUNGEN.slice(0, 4);
-const OHNE_BILD = LEISTUNGEN.slice(4);
+const KLEINES_BILD = LEISTUNGEN.slice(4);
 
 const ABLAUF = [
   {
@@ -66,8 +66,9 @@ export default function Industrie() {
           </div>
 
           <div className="ew-cols ew-cols-light">
-            {OHNE_BILD.map((l) => (
-              <article key={l.title} className="ew-col">
+            {KLEINES_BILD.map((l) => (
+              <article key={l.title} className="ew-col ew-col-pic">
+                <img src={l.image} alt="" loading="lazy" width={352} height={180} />
                 <span className="ew-mono ew-label-light">{l.tag}</span>
                 <h3>{l.title}</h3>
                 <p>{l.text}</p>

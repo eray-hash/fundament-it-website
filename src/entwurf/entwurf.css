@@ -350,26 +350,33 @@
   .ew-hero-shade {
     background: linear-gradient(0deg, color-mix(in srgb, var(--ew-black) 96%, transparent) 0%, color-mix(in srgb, var(--ew-black) 82%, transparent) 58%, transparent 80%);
   }
-  /* Kennzahlen untereinander: Zahl links, Beschriftung rechts */
+  /* Kennzahlen untereinander: Zahl links, Beschriftung rechts, jede Zeile gleich hoch mit Haarlinie */
   .ew-hero-facts {
     grid-template-columns: minmax(0, 1fr);
-    gap: 10px;
-    padding-top: 14px;
+    gap: 0;
+    padding-top: 0;
   }
   .ew-hero-facts > div {
     flex-direction: row-reverse;
-    align-items: baseline;
-    gap: 14px;
+    align-items: center;
+    gap: 16px;
+    min-height: 58px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--ew-line-dark);
+  }
+  .ew-hero-facts > div:last-child {
+    border-bottom: 0;
   }
   .ew-hero-facts dd {
-    flex: 0 0 68px;
-    font-size: 26px;
+    flex: 0 0 78px;
+    font-size: 28px;
   }
   .ew-hero-facts dt {
     flex: 1;
     margin-top: 0;
     max-width: none;
-    font-size: 13px;
+    font-size: 13.5px;
+    line-height: 1.3;
   }
 }
 
@@ -1057,6 +1064,26 @@
 }
 .ew-cols-light .ew-col h3 {
   margin-top: 40px;
+}
+/* Spalte mit kleinem Bild über dem Text */
+.ew-col-pic img {
+  display: block;
+  width: 100%;
+  /* feste Höhe, damit die Texte in allen vier Spalten auf einer Linie beginnen */
+  height: clamp(130px, 11.5vw, 165px);
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 22px;
+  background: #fff;
+}
+.ew-cols-light .ew-col-pic h3 {
+  margin-top: 12px;
+}
+@media (max-width: 600px) {
+  .ew-col-pic img {
+    height: auto;
+    aspect-ratio: 352 / 180;
+  }
 }
 .ew-cols .ew-col > p:last-child {
   padding-bottom: 20px;
