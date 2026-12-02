@@ -30,7 +30,7 @@ export default function Datenschutz() {
 
       <LegalSection heading="3. Hosting und Server-Logfiles">
         <p>
-          Diese Website wird bei Vercel Inc. (340 S Lemon Ave #4133, Walnut, CA 91789, USA)
+          Diese Website wird bei Vercel Inc. (440 N Barranca Ave #4133, Covina, CA 91723, USA)
           gehostet. Beim Aufruf der Seite verarbeitet Vercel als unser Auftragsverarbeiter
           automatisch technische Zugriffsdaten (u. a. IP-Adresse, Datum und Uhrzeit des
           Zugriffs, aufgerufene Seite, verwendeter Browser), wie es bei jedem Webhosting
@@ -38,8 +38,9 @@ export default function Datenschutz() {
           Absicherung der Website und werden nicht mit anderen Datenquellen zusammengeführt.
           Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse am sicheren
           Betrieb der Website). Da Vercel Inc. in den USA ansässig ist, kann es dabei zu einer
-          Datenübermittlung in ein Drittland kommen; Vercel verweist hierzu auf
-          Standardvertragsklauseln als geeignete Garantie.
+          Datenübermittlung in ein Drittland kommen. Vercel ist unter dem EU-U.S. Data Privacy
+          Framework zertifiziert, für das ein Angemessenheitsbeschluss der EU-Kommission gilt.
+          Ergänzend verweist Vercel auf Standardvertragsklauseln.
         </p>
       </LegalSection>
 
@@ -72,7 +73,7 @@ export default function Datenschutz() {
         </p>
       </LegalSection>
 
-      <p className="font-mono text-[12px] text-[var(--ink-faint)]">Stand: September 2026</p>
+      <p className="font-mono text-[12px] text-[var(--ink-faint)]">Stand: Dezember 2026</p>
     </LegalPage>
   );
 }
