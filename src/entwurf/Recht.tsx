@@ -114,7 +114,7 @@ export function Datenschutz() {
 
       <Abschnitt heading="3. Hosting und Server-Logfiles">
         <p>
-          Diese Website wird bei Vercel Inc. (340 S Lemon Ave #4133, Walnut, CA 91789, USA) gehostet. Beim Aufruf
+          Diese Website wird bei Vercel Inc. (440 N Barranca Ave #4133, Covina, CA 91723, USA) gehostet. Beim Aufruf
           der Seite verarbeitet Vercel als unser Auftragsverarbeiter automatisch technische Zugriffsdaten (u. a.
           IP-Adresse, Datum und Uhrzeit des Zugriffs, aufgerufene Seite, verwendeter Browser), wie es bei jedem
           Webhosting technisch notwendig ist. Diese Daten dienen ausschließlich der Auslieferung und Absicherung
