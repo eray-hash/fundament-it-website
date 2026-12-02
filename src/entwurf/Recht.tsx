@@ -77,13 +77,9 @@ export function Impressum() {
         </p>
       </Abschnitt>
 
-      <Abschnitt heading="EU-Streitschlichtung">
+      <Abschnitt heading="Verbraucherstreitbeilegung">
         <p>
-          Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit:{" "}
-          <a href="https://ec.europa.eu/consumers/odr/" target="_blank" rel="noreferrer">
-            https://ec.europa.eu/consumers/odr/
-          </a>
-          . Wir sind nicht verpflichtet und nicht bereit, an Streitbeilegungsverfahren vor einer
+          Wir sind nicht verpflichtet und nicht bereit, an Streitbeilegungsverfahren vor einer
           Verbraucherschlichtungsstelle teilzunehmen.
         </p>
       </Abschnitt>
@@ -111,8 +107,8 @@ export function Datenschutz() {
           Diese Website setzt bewusst <strong>keine Cookies</strong> und keine Analyse- oder Marketing-Tools ein,
           weder eigene noch von Drittanbietern. Es findet kein Tracking, kein Fingerprinting und keine Erstellung
           von Nutzungsprofilen statt. Schriften, Bilder und Skripte werden ausschließlich von unserem eigenen
-          Webspace geladen. Da keine nicht technisch notwendigen Cookies gesetzt werden, ist kein Cookie-Banner
-          erforderlich.
+          Webspace geladen. Auch sonst speichert die Website nichts auf deinem Gerät und liest dort nichts aus.
+          Deshalb ist kein Cookie-Banner erforderlich.
         </p>
       </Abschnitt>
 
@@ -124,8 +120,9 @@ export function Datenschutz() {
           Webhosting technisch notwendig ist. Diese Daten dienen ausschließlich der Auslieferung und Absicherung
           der Website und werden nicht mit anderen Datenquellen zusammengeführt. Rechtsgrundlage ist Art. 6 Abs. 1
           lit. f DSGVO (berechtigtes Interesse am sicheren Betrieb der Website). Da Vercel Inc. in den USA
-          ansässig ist, kann es dabei zu einer Datenübermittlung in ein Drittland kommen; Vercel verweist hierzu
-          auf Standardvertragsklauseln als geeignete Garantie.
+          ansässig ist, kann es dabei zu einer Datenübermittlung in ein Drittland kommen. Vercel ist unter dem
+          EU-U.S. Data Privacy Framework zertifiziert, für das ein Angemessenheitsbeschluss der EU-Kommission
+          gilt. Ergänzend verweist Vercel auf Standardvertragsklauseln.
         </p>
       </Abschnitt>
 
@@ -143,7 +140,8 @@ export function Datenschutz() {
         <p>
           Die von dir per E-Mail oder Telefon übermittelten Daten (zum Beispiel Name, E-Mail-Adresse, Nachricht)
           verarbeiten wir ausschließlich zur Bearbeitung deiner Anfrage. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b
-          DSGVO.
+          DSGVO. Wir speichern sie nur so lange, wie es für die Bearbeitung nötig ist, und löschen sie danach,
+          soweit keine gesetzlichen Aufbewahrungspflichten bestehen.
         </p>
       </Abschnitt>
 
@@ -152,11 +150,12 @@ export function Datenschutz() {
           Du hast jederzeit das Recht auf Auskunft, Berichtigung, Löschung oder Einschränkung der Verarbeitung
           deiner personenbezogenen Daten sowie ein Recht auf Datenübertragbarkeit und Widerspruch gegen die
           Verarbeitung (Art. 15–21 DSGVO). Wende dich dazu an {MAIL}. Außerdem steht dir ein Beschwerderecht bei
-          einer Datenschutzaufsichtsbehörde zu.
+          einer Datenschutzaufsichtsbehörde zu, zum Beispiel beim Landesbeauftragten für den Datenschutz und die
+          Informationsfreiheit Baden-Württemberg.
         </p>
       </Abschnitt>
 
-      <p className="ew-note">Stand: November 2026</p>
+      <p className="ew-note">Stand: Dezember 2026</p>
     </Seite>
   );
 }

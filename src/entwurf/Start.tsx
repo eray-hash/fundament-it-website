@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
+import { MODULES, type ModuleItem } from "../data/modules";
 import Scene3D, { type Motif } from "./Scene3D";
 import { End, FAKTEN, Referenzen, Shell, to, useFarbe, useTitle } from "./Shell";
 
@@ -56,63 +57,9 @@ const SHOTS = [
 const STATEMENT =
   "Wir automatisieren, was im Betrieb jeden Tag Zeit kostet. Im Büro sind das Telefon, E-Mail, Kundenverwaltung und Buchhaltung. In der Halle sind es Leitsysteme, Steuerung und Daten.";
 
-// Systeme aus eigener Entwicklung. "live" heißt: läuft bei einem Betrieb im Alltag.
-// Kundennamen werden bewusst nicht genannt, nur die Branche.
-const GEBAUT: { title: string; text: string; status: string; live: boolean }[] = [
-  {
-    title: "CRM und Unternehmenssoftware",
-    text: "Kundenakten, Aufgaben, Postfächer, Angebote und Rechnungen in einem System, mit Rechten je Abteilung.",
-    status: "Im Einsatz · Unternehmensgruppe",
-    live: true,
-  },
-  {
-    title: "Lead-CRM mit Telefonie",
-    text: "Neue Anfragen kommen automatisch an, werden im Team verteilt und direkt aus dem System angerufen. Wiedervorlagen und Kennzahlen gehören dazu.",
-    status: "Im Einsatz · Versicherungsvertrieb",
-    live: true,
-  },
-  {
-    title: "KI-Assistent im CRM",
-    text: "Fragen stellen und Aufgaben anlegen per Chat, Telegram oder Sprachnachricht. Jeden Morgen kommt ein Tagesbriefing.",
-    status: "Im Einsatz",
-    live: true,
-  },
-  {
-    title: "Gesprächsprotokoll per KI",
-    text: "Schreibt Telefonate mit und fasst sie zusammen: Themen, Vereinbarungen und offene Punkte.",
-    status: "Im CRM eingebaut",
-    live: true,
-  },
-  {
-    title: "Kontoauszug-Auswertung",
-    text: "Kontoauszug als PDF oder Foto hochladen. Die KI ordnet die Buchungen und liefert eine fertige Excel-Auswertung.",
-    status: "Im Testbetrieb",
-    live: false,
-  },
-  {
-    title: "Immobilien-Radar",
-    text: "Durchsucht dreimal täglich ein Anzeigenportal, vergleicht Preise je Region und bewertet jedes Angebot.",
-    status: "Im Einsatz · über 5.000 Angebote erfasst",
-    live: true,
-  },
-  {
-    title: "Projekt-Dashboard",
-    text: "Projekte und Aufgaben aller Bereiche auf einem Brett, als App auf dem Handy installierbar.",
-    status: "Im Einsatz",
-    live: true,
-  },
-  {
-    title: "Live-Verkaufsassistent",
-    text: "Hört im Verkaufsgespräch mit, erkennt Einwände und schlägt passende Antworten vor.",
-    status: "Prototyp",
-    live: false,
-  },
-  {
-    title: "Websites",
-    text: "Firmenauftritte mit Rechtstexten, lokal eingebundenen Schriften und Einrichtung für Suchmaschinen.",
-    status: "Im Einsatz",
-    live: true,
-  },
+const GRUPPEN: { title: string; note?: string; items: ModuleItem[] }[] = [
+  { title: "Büro & Verwaltung", items: MODULES.filter((m) => m.group === "verwaltung") },
+  { title: "Produktion & Anlagen", note: "mit Industriepartner", items: MODULES.filter((m) => m.group === "industrie") },
 ];
 
 /** Text, dessen Wörter sich beim Scrollen nacheinander "einschalten". */
@@ -324,36 +271,38 @@ export default function Start() {
       <section id="leistungen">
         <div className="ew-wrap ew-section">
           <p className="ew-mono ew-label-dark" style={{ margin: 0 }}>
-            Eigene Entwicklung
+            Leistungen
           </p>
-          <h2 className="ew-h2">Systeme, die wir selbst gebaut haben.</h2>
+          <h2 className="ew-h2">{MODULES.length} Module. Ein Fundament.</h2>
           <p className="ew-intro">
-            Keine zugekaufte Standardsoftware. Diese Systeme haben wir für Betriebe entwickelt, und die meisten
-            laufen dort jeden Tag.
+            Jedes Modul löst ein konkretes Problem. Ihr nehmt nur die, die bei euch etwas bringen.
           </p>
-          <div className="ew-index ew-index-dark">
-            <ol>
-              {GEBAUT.map((g, i) => (
-                <li key={g.title}>
-                  <span className="ew-mono ew-label-dark">{String(i + 1).padStart(2, "0")}</span>
-                  <div>
-                    <h3>{g.title}</h3>
-                    <span className="ew-mono ew-built-status" data-live={g.live ? "" : undefined}>
-                      <span className="ew-dot" />
-                      {g.status}
-                    </span>
-                  </div>
-                  <p>{g.text}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
+          {GRUPPEN.map((g) => (
+            <div key={g.title} className="ew-index ew-index-dark">
+              <header className="ew-index-head">
+                <h3 className="ew-index-group">{g.title}</h3>
+                <span className="ew-mono ew-label-dark">
+                  {g.note ? `${g.note} · ` : ""}
+                  {g.items.length} Module
+                </span>
+              </header>
+              <ol>
+                {g.items.map((m) => (
+                  <li key={m.id}>
+                    <span className="ew-mono ew-label-dark">{String(MODULES.indexOf(m) + 1).padStart(2, "0")}</span>
+                    <h4>{m.label}</h4>
+                    <p>{m.desc}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ))}
           <div className="ew-more">
-            <Link to={to("/leistungen")} className="ew-arrow">
-              Alle 13 Module
-            </Link>
             <Link to={to("/check")} className="ew-arrow">
               Automatisierungs-Check
+            </Link>
+            <Link to={to("/industrie")} className="ew-arrow">
+              Industrie im Detail
             </Link>
           </div>
         </div>
@@ -369,11 +318,6 @@ export default function Start() {
             Für produzierende Betriebe arbeiten wir mit einem Partner für Industrieautomation zusammen:
             Leitsysteme, Steuerung, Schaltschrankbau und die Anbindung an euer ERP.
           </p>
-          <div className="ew-more">
-            <Link to={to("/industrie")} className="ew-arrow">
-              Industrie im Detail
-            </Link>
-          </div>
         </div>
         <Reel />
       </section>
@@ -399,8 +343,9 @@ export default function Start() {
               Problem, und ihr kombiniert sie so, wie es zu eurem Betrieb passt.
             </p>
             <p>
-              Für Produktionsbetriebe arbeiten wir mit einem Spezialisten für Industrieautomation zusammen, der
-              über zehn Jahre Erfahrung mitbringt. Ansprechpartner bleibt immer Eray.
+              Für Produktionsbetriebe arbeiten wir mit einem Spezialisten für Industrieautomation zusammen.
+              Insgesamt stecken über zehn Jahre Erfahrung in Software und Automatisierung in unserer Arbeit.
+              Ansprechpartner bleibt immer Eray.
             </p>
           </div>
         </div>

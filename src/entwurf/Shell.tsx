@@ -39,18 +39,11 @@ export const FARBEN = [
   { id: "graphit", label: "Graphit", hex: "#1c1b1a" },
 ];
 
-/** Liest ?farbe=... und merkt sich die Wahl für die übrigen Seiten (nur in diesem Browser-Tab). */
+/** Liest ?farbe=... aus dem Link. Auf dem Gerät des Besuchers wird nichts gespeichert. */
 export function useFarbe(): string {
   const [params] = useSearchParams();
   const raw = params.get("farbe");
-  let farbe = FARBEN.some((f) => f.id === raw) ? (raw as string) : "";
-  try {
-    if (farbe) sessionStorage.setItem("ew-farbe", farbe);
-    else farbe = sessionStorage.getItem("ew-farbe") ?? "";
-  } catch {
-    // privater Modus: dann gilt die Wahl nur für diese Seite
-  }
-  return FARBEN.some((f) => f.id === farbe) ? farbe : STANDARD_FARBE;
+  return FARBEN.some((f) => f.id === raw) ? (raw as string) : STANDARD_FARBE;
 }
 
 const NAV = [
@@ -65,6 +58,7 @@ export function Shell({ children }: { children: ReactNode }) {
   const farbe = useFarbe();
   const [open, setOpen] = useState(false);
   const [away, setAway] = useState(false);
+  const [solid, setSolid] = useState(false);
 
   // Kopfzeile weicht beim Herunterscrollen aus und kommt beim Hochscrollen zurück,
   // damit sie nicht über dem Inhalt liegt.
@@ -72,6 +66,8 @@ export function Shell({ children }: { children: ReactNode }) {
     let last = window.scrollY;
     const onScroll = () => {
       const y = window.scrollY;
+      // Weiter unten bekommt die Kopfzeile einen dunklen Grund, damit sie nicht über Bildern und Logos schwebt.
+      setSolid(y > 60);
       if (Math.abs(y - last) < 6) return;
       setAway(y > last && y > 120);
       last = y;
@@ -95,7 +91,7 @@ export function Shell({ children }: { children: ReactNode }) {
       <a href="#inhalt" className="ew-skip">
         Zum Inhalt springen
       </a>
-      <header className="ew-nav" data-away={away && !open ? "" : undefined}>
+      <header className="ew-nav" data-away={away && !open ? "" : undefined} data-solid={solid && !open ? "" : undefined}>
         <div className="ew-wrap ew-nav-row">
           <Link to={to()} className="ew-brand">
             <FMark />
@@ -158,7 +154,7 @@ export function PageHead({ label, title, children }: { label: string; title: str
 /** Die drei freigegebenen Kennzahlen. Die erste gilt für das gesamte Angebot. */
 export const FAKTEN = [
   { n: "123+", l: "entwickelte Systeme für Büro und Produktion" },
-  { n: "10+", l: "Jahre Erfahrung in der Industrieautomation" },
+  { n: "10+", l: "Jahre Erfahrung in Software und Automatisierung" },
   { n: String(REFERENZEN.length), l: "Referenzbetriebe" },
 ];
 
