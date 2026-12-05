@@ -30,16 +30,16 @@ export default function Datenschutz() {
 
       <LegalSection heading="3. Hosting und Server-Logfiles">
         <p>
-          Diese Website wird bei Vercel Inc. (340 S Lemon Ave #4133, Walnut, CA 91789, USA)
-          gehostet. Beim Aufruf der Seite verarbeitet Vercel als unser Auftragsverarbeiter
-          automatisch technische Zugriffsdaten (u. a. IP-Adresse, Datum und Uhrzeit des
-          Zugriffs, aufgerufene Seite, verwendeter Browser), wie es bei jedem Webhosting
-          technisch notwendig ist. Diese Daten dienen ausschließlich der Auslieferung und
-          Absicherung der Website und werden nicht mit anderen Datenquellen zusammengeführt.
-          Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse am sicheren
-          Betrieb der Website). Da Vercel Inc. in den USA ansässig ist, kann es dabei zu einer
-          Datenübermittlung in ein Drittland kommen; Vercel verweist hierzu auf
-          Standardvertragsklauseln als geeignete Garantie.
+          Diese Website wird bei der Hetzner Online GmbH (Industriestr. 25, 91710 Gunzenhausen,
+          Deutschland) gehostet. Die Server stehen in Deutschland. Beim Aufruf der Seite
+          verarbeitet Hetzner als unser Auftragsverarbeiter automatisch technische
+          Zugriffsdaten (u. a. IP-Adresse, Datum und Uhrzeit des Zugriffs, aufgerufene Seite,
+          verwendeter Browser), wie es bei jedem Webhosting technisch notwendig ist. Diese
+          Daten dienen ausschließlich der Auslieferung und Absicherung der Website und werden
+          nicht mit anderen Datenquellen zusammengeführt. Rechtsgrundlage ist Art. 6 Abs. 1
+          lit. f DSGVO (berechtigtes Interesse am sicheren Betrieb der Website). Mit Hetzner
+          besteht ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO. Eine Übermittlung
+          in ein Land außerhalb der EU findet dabei nicht statt.
         </p>
       </LegalSection>
 
@@ -72,7 +72,7 @@ export default function Datenschutz() {
         </p>
       </LegalSection>
 
-      <p className="font-mono text-[12px] text-[var(--ink-faint)]">Stand: September 2026</p>
+      <p className="font-mono text-[12px] text-[var(--ink-faint)]">Stand: Dezember 2026</p>
     </LegalPage>
   );
 }

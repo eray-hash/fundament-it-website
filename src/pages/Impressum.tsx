@@ -49,19 +49,9 @@ export default function Impressum() {
         </p>
       </LegalSection>
 
-      <LegalSection heading="EU-Streitschlichtung">
+      <LegalSection heading="Verbraucherstreitbeilegung">
         <p>
-          Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS)
-          bereit:{" "}
-          <a
-            href="https://ec.europa.eu/consumers/odr/"
-            target="_blank"
-            rel="noreferrer"
-            className="text-[var(--turquoise-text)] hover:underline"
-          >
-            https://ec.europa.eu/consumers/odr/
-          </a>
-          . Wir sind nicht verpflichtet und nicht bereit, an Streitbeilegungsverfahren vor einer
+          Wir sind nicht verpflichtet und nicht bereit, an Streitbeilegungsverfahren vor einer
           Verbraucherschlichtungsstelle teilzunehmen.
         </p>
       </LegalSection>
