@@ -1,13 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-// Schriften lokal ausliefern (kein Abruf bei Google Fonts, siehe Datenschutz)
-import '@fontsource-variable/bricolage-grotesque/opsz.css'
-import '@fontsource/ibm-plex-sans/400.css'
-import '@fontsource/ibm-plex-sans/500.css'
-import '@fontsource/ibm-plex-sans/600.css'
-import '@fontsource/ibm-plex-mono/400.css'
-import '@fontsource/ibm-plex-mono/500.css'
-import '@fontsource/ibm-plex-mono/600.css'
+// Die Schriften bindet src/entwurf/Shell.tsx ein. Sie liegen auf dem eigenen Server.
 import './index.css'
 import App from './App.tsx'
 

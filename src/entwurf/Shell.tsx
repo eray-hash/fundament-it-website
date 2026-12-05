@@ -6,8 +6,8 @@ import "@fontsource-variable/geist/wght.css";
 import "@fontsource-variable/geist-mono/wght.css";
 import "./entwurf.css";
 
-/** Solange der Entwurf neben der alten Seite läuft, hängen alle Seiten unter /entwurf. */
-export const BASE = "/entwurf";
+/** Grundpfad aller Seiten. Leer heißt: direkt unter der Domain. */
+export const BASE = "";
 export const to = (path = "") => `${BASE}${path}` || "/";
 
 export function useTitle(title: string) {

@@ -6,11 +6,11 @@ import { Datenschutz, Impressum, NichtGefunden } from "./Recht";
 import { BASE } from "./Shell";
 import Start from "./Start";
 
-/** Alle Seiten des neuen Entwurfs. Jede Seite bringt Kopf- und Fußzeile über <Shell> selbst mit. */
+/** Alle Seiten der Website. Jede Seite bringt Kopf- und Fußzeile über <Shell> selbst mit. */
 export default function Entwurf() {
   return (
     <Routes>
-      <Route path={BASE} element={<Start />} />
+      <Route path={BASE || "/"} element={<Start />} />
       <Route path={`${BASE}/leistungen`} element={<Leistungen />} />
       <Route path={`${BASE}/industrie`} element={<Industrie />} />
       <Route path={`${BASE}/check`} element={<Check />} />

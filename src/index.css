@@ -1,31 +1,6 @@
 @import "tailwindcss";
 
-:root {
-  /* Warm, paper-toned "blueprint on the drafting table" palette instead of a
-     cold dark screen — light backgrounds read as open and approachable,
-     which matters more here than looking like a SaaS dashboard. */
-  --blueprint: #f6f1e7;
-  --blueprint-deep: #ede4d1;
-  --grid-line: rgba(30, 27, 46, 0.07);
-  --grid-line-strong: rgba(30, 27, 46, 0.14);
-  --paper: #f6f1e7;
-  --ink: #1e1b2e;
-  --ink-dim: #5c5770;
-  --ink-faint: #837e91;
-  --violet: #7c3aed;
-  --turquoise: #14b8a6;
-  --turquoise-text: #0d8577;
-  --violet-soft: rgba(124, 58, 237, 0.14);
-  --turquoise-soft: rgba(20, 184, 166, 0.16);
-  /* warm accent for primary actions — terracotta reads as friendly and
-     inviting without losing the "foundation/earth" association */
-  --warm: #e2703f;
-  --warm-deep: #c65a30;
-  --hairline: rgba(30, 27, 46, 0.13);
-  --hairline-strong: rgba(30, 27, 46, 0.24);
-  --surface-hover: rgba(30, 27, 46, 0.035);
-  --surface-tint: rgba(30, 27, 46, 0.08);
-}
+/* Grundregeln fuer die ganze Seite. Das eigentliche Design steht in src/entwurf/entwurf.css. */
 
 * {
   box-sizing: border-box;
@@ -37,99 +12,9 @@ html {
 
 body {
   margin: 0;
-  background: var(--blueprint);
-  color: var(--ink);
-  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  /* Graphit, damit beim Ueberscrollen kein heller Rand aufblitzt. */
+  background: #1c1b1a;
+  color: #f3f4f5;
+  font-family: "Geist Variable", "Geist", "Helvetica Neue", Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
-}
-
-.font-display {
-  font-family: "Bricolage Grotesque Variable", system-ui, sans-serif;
-}
-
-.font-mono {
-  font-family: "IBM Plex Mono", ui-monospace, monospace;
-}
-
-.blueprint-grid {
-  background-image:
-    linear-gradient(var(--grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: 44px 44px;
-}
-
-.blueprint-grid-fine {
-  background-image:
-    linear-gradient(var(--grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: 11px 11px;
-}
-
-::selection {
-  background: var(--violet);
-  color: var(--blueprint);
-}
-
-/* sichtbarer Tastatur-Fokus auf allen interaktiven Elementen */
-:focus-visible {
-  outline: 2px solid var(--turquoise-text);
-  outline-offset: 3px;
-  border-radius: 2px;
-}
-
-/* sanftes Einblenden beim Scrollen (Reveal-Komponente) */
-.reveal {
-  opacity: 0;
-  transform: translateY(18px);
-  transition:
-    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.reveal-in {
-  opacity: 1;
-  transform: none;
-}
-
-/* gestaffeltes Einblenden beim Seitenaufruf (Hero) */
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-.rise {
-  animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .reveal,
-  .rise {
-    opacity: 1;
-    transform: none;
-    transition: none;
-    animation: none;
-  }
-}
-
-/* Anker-Ziele nicht unter dem fixierten Header verstecken */
-[id] {
-  scroll-margin-top: 72px;
-}
-
-/* subtle grain — keeps the warm background feeling like paper, not plastic */
-.grain::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.05;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
 }

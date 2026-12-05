@@ -217,7 +217,7 @@ function HeroVisual({ kind }: { kind: HeroKind }) {
 }
 
 export default function Start() {
-  useTitle("Entwurf");
+  useTitle("Automatisierung für Büro und Produktion");
   const [params] = useSearchParams();
   const raw = params.get("hero");
   const hero: HeroKind = MOTIVE.includes(raw as HeroKind) ? (raw as HeroKind) : "fliessband";

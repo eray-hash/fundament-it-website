@@ -8,6 +8,8 @@ Options -Indexes
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
+  # Alte Vorschau-Adressen (/entwurf/...) fuehren auf die jetzt oeffentlichen Seiten.
+  RewriteRule ^entwurf/?(.*)$ /$1 [R=301,L]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteRule ^ index.html [L]
