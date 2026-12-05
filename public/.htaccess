@@ -1,0 +1,27 @@
+# Fundament IT: Regeln fuer den Apache-Webspace bei Hetzner.
+
+# Keine Verzeichnislisten anzeigen.
+Options -Indexes
+
+# Die Website ist eine Einzelseiten-App: Jede Adresse, die keine echte Datei ist
+# (z. B. /leistungen oder /impressum), wird von index.html beantwortet.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ index.html [L]
+</IfModule>
+
+# Dateien unter /assets tragen einen Fingerabdruck im Namen und duerfen lange
+# zwischengespeichert werden. index.html wird immer frisch geholt.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(js|css|woff2|webp|svg|png|jpg)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
